@@ -1,0 +1,67 @@
+/* S11 AI architect: one diagram drawn from the BRD, changed with AI. The board shares .canvas with S18. */
+
+/* ---------- Main: diagram + side ---------- */
+.aa-canvas { margin-bottom: var(--gap); }
+.aa-proposed-pill { margin-left: 10px; padding: 2px 10px; border-radius: 99px; font-size: 12px; background: #8b5cf6; color: #fff; vertical-align: 2px; }
+.aa-canvas-area { padding: 18px; background-color: #1b1d21; background-image: radial-gradient(#3a3e44 1.2px, transparent 1.2px); background-size: 22px 22px; }
+.aa-diagram { display: block; width: 100%; height: auto; font-family: inherit; }
+.aa-zone rect { fill: rgb(255 255 255 / 0.03); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.aa-zone text { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.aa-zone-green rect { stroke: #22c55e; fill: rgb(34 197 94 / 0.06); } .aa-zone-green text { fill: #6ee7a0; }
+.aa-zone-blue rect { stroke: #3b82f6; fill: rgb(59 130 246 / 0.06); } .aa-zone-blue text { fill: #93c5fd; }
+.aa-zone-grey rect { stroke: #4b5158; } .aa-zone-grey text { fill: #9aa0a6; }
+.aa-zone-red rect { stroke: #ef4444; fill: rgb(239 68 68 / 0.07); } .aa-zone-red text { fill: #fca5a5; }
+.aa-zone-violet rect { stroke: #8b5cf6; fill: rgb(139 92 246 / 0.08); } .aa-zone-violet text { fill: #c4b5fd; }
+.aa-edge path { fill: none; stroke: #5f666e; stroke-width: 1.6; }
+.aa-edge text { font-size: 10px; fill: #9aa0a6; paint-order: stroke; stroke: #1b1d21; stroke-width: 4px; }
+.aa-edge.on path { stroke: #e8eaed; stroke-width: 2.2; }
+.aa-edge.new path { stroke: #a78bfa; stroke-width: 2.2; stroke-dasharray: 5 4; }
+.aa-comp { cursor: pointer; outline: none; }
+.aa-comp rect:first-child { fill: #2a2e33; stroke: #4b5158; stroke-width: 1.5; transition: stroke 0.12s, fill 0.12s; }
+.aa-comp .n { font-size: 13px; font-weight: 700; fill: #f1f3f4; }
+.aa-comp .t { font-size: 11px; fill: #9aa0a6; }
+.aa-comp:hover rect:first-child, .aa-comp:focus-visible rect:first-child { stroke: #e8eaed; }
+.aa-kind-user rect:first-child { fill: #243042; stroke: #3b5b86; }
+.aa-kind-store rect:first-child { fill: #1f3329; stroke: #2f6b47; }
+.aa-kind-edge rect:first-child { fill: #3a2f1c; stroke: #a16207; }
+.aa-kind-external rect:first-child { fill: #24272b; stroke: #4b5158; stroke-dasharray: 4 3; }
+.aa-comp.off rect:first-child { stroke: #ef4444; fill: #3a1f22; }
+.aa-comp.new rect:first-child { stroke: #a78bfa; stroke-width: 2.5; fill: #2e2540; }
+.aa-comp.sel rect:first-child { stroke: #8b5cf6; stroke-width: 3.5; }
+.aa-comp .tag { fill: #8b5cf6; stroke: none; } .aa-comp .tag.off { fill: #dc2626; }
+.aa-comp .tag-t { font-size: 9px; font-weight: 800; fill: #fff; letter-spacing: 0.05em; }
+.aa-legend { display: flex; flex-wrap: wrap; gap: 16px; padding: 10px 18px; background: #202328; border-top: 1px solid #2a2e33; color: #bdc1c6; font-size: 12px; }
+.aa-legend i { display: inline-block; width: 14px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid; }
+.aa-legend .k-user { background: #243042; border-color: #3b5b86; }
+.aa-legend .k-service { background: #2a2e33; border-color: #4b5158; }
+.aa-legend .k-store { background: #1f3329; border-color: #2f6b47; }
+.aa-legend .k-external { background: #24272b; border-color: #4b5158; border-style: dashed; }
+.aa-legend .k-off { background: #3a1f22; border-color: #ef4444; }
+
+/* ---------- Source line ---------- */
+.aa-source { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; padding: 12px 16px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); font-size: 14px; color: var(--violet-fg); }
+.aa-source > span:first-of-type { flex: 1; color: var(--text); }
+.aa-source a { color: inherit; }
+.aa-changed { display: inline-flex; align-items: center; gap: 10px; color: var(--amber-fg); font-weight: 600; }
+.aa-cost { white-space: nowrap; }
+
+/* ---------- Canvas extras ---------- */
+.aa-canvas-area { position: relative; }
+.aa-canvas-area.drawing .aa-diagram { opacity: 0.25; filter: blur(1px); transition: opacity 0.3s; }
+.aa-drawing { position: absolute; inset: 0; display: grid; place-items: center; color: #e8eaed; font-weight: 600; font-size: 15px; }
+.aa-pop { position: absolute; right: 18px; top: 18px; width: 280px; padding: 14px 16px; border-radius: 12px; background: var(--surface); color: var(--text); box-shadow: 0 12px 32px rgb(0 0 0 / 0.45); display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.aa-pop p { margin: 0; }
+.aa-pop .link-btn { font-size: 20px; line-height: 1; }
+.aa-from { color: var(--violet-fg); }
+
+/* ---------- AI change bar ---------- */
+.aa-ai { padding: 14px 16px; border-radius: var(--radius); background: var(--violet-bg); border: 1px solid var(--violet-border); display: flex; flex-direction: column; gap: 10px; }
+.aa-ai-form { display: flex; align-items: center; gap: 10px; }
+.aa-ai-label { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--violet-fg); white-space: nowrap; }
+.aa-ai-form .input { flex: 1; background: var(--surface); }
+.aa-ai .chip { padding: 4px 10px; border-radius: 99px; background: var(--surface); color: var(--violet-fg); font-weight: 600; border: 1px solid var(--violet-border); }
+.aa-ai .chip:disabled { opacity: 0.5; cursor: default; }
+.aa-ai .idea-chips { align-items: center; }
+.aa-proposal-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--violet-border); font-size: 14px; }
+.aa-proposal-row > div:first-child { display: flex; flex-direction: column; gap: 4px; }
+@media (max-width: 767px) { .aa-ai-form, .aa-proposal-row { flex-direction: column; align-items: stretch; } }

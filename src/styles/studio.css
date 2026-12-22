@@ -1,0 +1,132 @@
+/* S07 BRD and PRD studio: document editor */
+.doc-switch { margin-left: 4px; }
+.doc-switch button { min-width: 64px; font-weight: 700; }
+.studio-stepper { margin: 4px 0 14px; }
+.studio-blocker { margin: -4px 0 12px; }
+.frozen-banner { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 14px; margin-bottom: 14px; border-radius: 10px; background: var(--green-bg); color: var(--green-fg); font-size: 14px; }
+
+.studio { display: grid; grid-template-columns: 230px minmax(0, 1fr) 280px; gap: 16px; align-items: start; }
+
+/* Outline */
+.studio-outline { position: sticky; top: calc(var(--top, 72px) + 12px); max-height: calc(100vh - var(--top, 72px) - 110px); overflow-y: auto; padding: 14px 10px; }
+.outline-head { display: flex; justify-content: space-between; align-items: baseline; padding: 0 8px 8px; }
+.outline-head .card-title { font-size: 16px; }
+.ol-item { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: none; text-align: left; padding: 7px 8px; border-radius: 8px; cursor: pointer; font-size: 14px; color: var(--text); }
+.ol-item:hover { background: var(--surface-2); }
+.ol-item.on { background: var(--nav-active-bg); color: var(--primary); font-weight: 700; }
+.ol-num { width: 20px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; flex-shrink: 0; }
+.ol-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ol-flag { width: 18px; height: 18px; border-radius: 50%; background: var(--red-fg); color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
+.ol-done { color: var(--green-fg); font-size: 13px; font-weight: 800; flex-shrink: 0; }
+.outline-jump { display: none; }
+
+/* Editor frame */
+/* No overflow clipping here: it would stop the toolbar sticking to the window. */
+.studio-editor { min-width: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); }
+.toolbar {
+  position: sticky; top: var(--top, 72px); z-index: 5; display: flex; align-items: center; gap: 2px; flex-wrap: wrap;
+  padding: 6px 10px; background: var(--surface); border-bottom: 1px solid var(--border); border-radius: var(--radius) var(--radius) 0 0;
+}
+.tb-btn { min-width: 32px; height: 32px; padding: 0 6px; border: 0; border-radius: 6px; background: none; color: var(--text); cursor: pointer; font-size: 15px; display: inline-grid; place-items: center; }
+.tb-btn:hover:not(:disabled) { background: var(--surface-2); }
+.tb-btn.on { background: var(--nav-active-bg); color: var(--primary); }
+.tb-btn:disabled { opacity: 0.35; cursor: default; }
+.tb-select { height: 32px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-size: 13px; padding: 0 8px; cursor: pointer; }
+.tb-sep { width: 1px; height: 20px; background: var(--border); margin: 0 6px; }
+.tb-text { height: 28px; padding: 0 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer; margin-left: 4px; }
+.tb-text:hover { background: var(--surface-2); }
+
+.doc-canvas { padding: 28px 24px 40px; }
+.doc-page { max-width: 820px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; box-shadow: 0 2px 10px rgb(0 0 0 / 0.06); padding: 48px 64px 64px; min-height: 900px; }
+.doc-page.read-only { background: color-mix(in srgb, var(--surface) 94%, var(--green-bg)); }
+.status-bar { display: flex; gap: 18px; flex-wrap: wrap; padding: 8px 14px; border-top: 1px solid var(--border); background: var(--surface); font-size: 12px; color: var(--muted); border-radius: 0 0 var(--radius) var(--radius); }
+
+/* Document typography */
+.doc-body { outline: none; font-size: 16px; line-height: 1.7; color: var(--text); counter-reset: section -1; }
+.doc-body > * + * { margin-top: 0.75em; }
+.doc-body h1 { font-size: 28px; line-height: 1.25; font-weight: 800; letter-spacing: -0.3px; margin: 0 0 4px; }
+.doc-body h2 { counter-increment: section; font-size: 20px; font-weight: 700; margin-top: 1.8em; padding-top: 0.9em; border-top: 1px solid var(--border); scroll-margin-top: 130px; }
+.doc-body h2::before { content: counter(section); display: inline-block; min-width: 32px; color: var(--primary); font-variant-numeric: tabular-nums; }
+.doc-body h3 { font-size: 17px; font-weight: 700; margin-top: 1.2em; }
+.doc-body p { margin: 0; }
+.doc-body ul, .doc-body ol { padding-left: 1.4em; margin: 0; }
+.doc-body li + li { margin-top: 0.25em; }
+.doc-body li p { margin: 0; }
+.doc-body blockquote { border-left: 3px solid var(--nav-active-bar); padding-left: 14px; color: var(--muted); margin: 0; }
+.doc-body em { color: var(--muted); }
+.doc-body a { color: var(--primary); }
+.doc-body table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 0.6em 0; font-size: 14px; line-height: 1.5; }
+.doc-body th, .doc-body td { border: 1px solid var(--border); padding: 7px 10px; vertical-align: top; position: relative; }
+.doc-body th { background: var(--surface-2); font-weight: 700; text-align: left; }
+.doc-body .selectedCell::after { content: ''; position: absolute; inset: 0; background: rgb(37 99 235 / 0.12); pointer-events: none; }
+.doc-body .tableWrapper { overflow-x: auto; }
+.doc-body p.is-empty::before { content: attr(data-placeholder); color: var(--muted); font-style: italic; float: left; height: 0; pointer-events: none; }
+.doc-body .ProseMirror-selectednode { outline: 2px solid var(--focus); }
+
+/* AI assist */
+.studio-ai { position: sticky; top: calc(var(--top, 72px) + 12px); display: flex; flex-direction: column; gap: 12px; }
+.studio-ai .ai-panel { padding: 16px; }
+.studio-ai .ai-title { font-size: 16px; margin-bottom: 8px; }
+.ai-actions-col { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.ai-actions-col .btn { justify-content: flex-start; border-color: var(--violet-border); color: var(--violet-fg); }
+.small-title { font-size: 15px !important; }
+.suggestion-preview { background: var(--surface); border: 1px dashed var(--violet-border); border-radius: 8px; padding: 10px 12px; font-size: 14px; line-height: 1.55; margin-bottom: 10px; }
+.suggestion-preview ul, .suggestion-preview ol { padding-left: 1.2em; margin: 6px 0 0; }
+.sugg-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--violet-border); }
+.sugg-row:last-child { border-bottom: 0; }
+
+@media (max-width: 1439px) {
+  .studio { grid-template-columns: 210px minmax(0, 1fr); }
+  .studio-ai { position: static; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+}
+@media (max-width: 1023px) {
+  .studio { grid-template-columns: minmax(0, 1fr); }
+  .studio-outline { position: static; max-height: none; padding: 12px; }
+  .studio-outline nav { display: none; }
+  .outline-jump { display: block; }
+  .doc-page { padding: 32px 28px 40px; }
+}
+@media (max-width: 767px) {
+  .doc-canvas { padding: 12px 8px 24px; }
+  .doc-page { padding: 22px 16px 32px; min-height: 0; }
+  .toolbar { top: 60px; }
+}
+
+/* ---------- BRD in the GREEN document style (GTD), as in the GACT 2.0 PRD ----------
+   Arial, #333333 text, GREEN #007336 title, sub-headings, captions and table headers,
+   #eaf5ef banded rows, #bfc7cc table rules, logo in the page header. The page stays
+   white like paper in every theme so the document looks the same when printed or shared. */
+.doc-page.brd-doc { --brd-green: #007336; --brd-band: #eaf5ef; --brd-rule: #bfc7cc; --brd-ink: #333333; --brd-muted: #5b6670;
+  background: #fff; color: var(--brd-ink); font-family: Arial, Helvetica, sans-serif; padding-top: 28px; }
+.brd-doc-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 12px; margin-bottom: 28px;
+  border-bottom: 2px solid var(--brd-green); font-size: 12px; color: var(--brd-muted); }
+.brd-doc-head img { height: 34px; width: auto; flex: none; }
+.brd-doc-foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 40px; padding-top: 8px;
+  border-top: 1px solid var(--brd-rule); font-size: 11px; color: var(--brd-muted); }
+.brd-doc .doc-body { counter-reset: none; color: var(--brd-ink); font-size: 15px; line-height: 1.6; }
+.brd-doc .doc-body h1 { color: var(--brd-green); font-size: 26px; font-weight: 700; letter-spacing: 0; margin-bottom: 8px; }
+.brd-doc .doc-body h2 { counter-increment: none; color: var(--brd-ink); font-size: 20px; font-weight: 700; border-top: 0; padding-top: 0; margin-top: 1.7em; }
+.brd-doc .doc-body h2::before { content: none; }
+.brd-doc .doc-body h3 { color: var(--brd-green); font-size: 16px; font-weight: 700; margin-top: 1.3em; }
+.brd-doc .doc-body > p + p, .brd-doc .doc-body > ul + p, .brd-doc .doc-body > p + ul { margin-top: 0.7em; }
+.brd-doc .doc-body em { color: inherit; }
+.brd-doc .doc-body a { color: var(--brd-green); }
+.brd-doc .doc-body blockquote { border-left-color: var(--brd-green); color: var(--brd-muted); }
+/* "Table N.N:" captions sit just above their table, small, bold and green. */
+.brd-doc .doc-body p:has(+ .tableWrapper), .brd-doc .doc-body p:has(+ table) { color: var(--brd-green); font-size: 12.5px; margin-top: 1.1em; }
+.brd-doc .doc-body p:has(+ .tableWrapper) + .tableWrapper, .brd-doc .doc-body p:has(+ table) + table { margin-top: 4px; }
+/* Columns size to their content, as in the Word tables, instead of equal widths. */
+.brd-doc .doc-body table { table-layout: auto; font-size: 13px; line-height: 1.45; margin: 4px 0 0.9em; }
+.brd-doc .doc-body th, .brd-doc .doc-body td { border: 1px solid var(--brd-rule); padding: 6px 9px; }
+.brd-doc .doc-body th { background: var(--brd-green); color: #fff; font-weight: 700; }
+.brd-doc .doc-body tr:nth-child(odd) td { background: var(--brd-band); }
+/* The first column is the serial number. */
+.brd-doc .doc-body th:first-child, .brd-doc .doc-body td:first-child { width: 52px; }
+.brd-doc .doc-body p.is-empty::before { color: var(--brd-muted); }
+/* No "start writing" hint on the empty line the editor keeps after a finished list or table. */
+.brd-doc .doc-body ul + p.is-empty::before, .brd-doc .doc-body .tableWrapper + p.is-empty::before,
+.brd-doc .doc-body table + p.is-empty::before { content: none; }
+@media (max-width: 767px) {
+  .brd-doc-head img { height: 26px; }
+  .brd-doc .doc-body table { font-size: 12px; }
+}
